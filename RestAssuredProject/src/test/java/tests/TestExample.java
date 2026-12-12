@@ -36,7 +36,7 @@ public class TestExample {
 		body("data.id[1]",equalTo(8));
 	}
 private void body(String string, Matcher<Integer> equalTo) {
-	// TODO Auto-generated method stub
+	// TODO Auto-generated method stub ok
 	
 }
 	

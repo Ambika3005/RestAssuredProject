@@ -48,6 +48,16 @@ public class LoginTests extends BaseTest {
 		assertThat(loginResponse.getError(), not(emptyOrNullString()));
 		Assert.assertEquals(loginResponse.getError(), "user not found");
 	}
+	@Test(groups = { SMOKE, REGRESSION }, description = "POST /Login test cases response time")
+	public void loginReturnstokenin10seconds() {
+		LoginRequest login = new LoginRequest();
+		login.setEmail("eve.holt@reqres.in");
+		login.setPassword("cityslicka");
+
+		Response response = loginApi.login(login);
+
+		response.then().spec(SpecFactory.responseSpec(200)); 
+	}
 
 
 }

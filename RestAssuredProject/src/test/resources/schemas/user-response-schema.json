@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "POST /api/users",
+  "type": "object",
+  "required": ["id", "name", "job", "createdAt"],
+  "properties": {
+    "id":        { "type": "string" },
+    "name":      { "type": "string" },
+    "job":       { "type": "string" },
+    "createdAt": { "type": "string" }
+  }
+}

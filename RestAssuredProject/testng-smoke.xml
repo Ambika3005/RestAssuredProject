@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Smoke suite: a few fast, critical checks to run on every build or deployment.
+     Run with Maven: mvn test -Dsuite=testng-smoke.xml -->
+<suite name="API Smoke Suite" verbose="1">
+
+  <listeners>
+    <listener class-name="com.api.listeners.TestListener"/>
+    <listener class-name="com.api.listeners.RetryTransformer"/>
+  </listeners>
+
+  <test name="Smoke">
+    <groups>
+      <run>
+        <include name="smoke"/>
+      </run>
+    </groups>
+    <packages>
+      <package name="com.api.tests"/>
+    </packages>
+  </test>
+
+</suite>

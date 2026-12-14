@@ -6,6 +6,10 @@
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Which TestNG suite "mvn test" runs; override with -Dsuite=testng-smoke.xml -->
+    <suite>testng.xml</suite>
+    <allure.version>3.2.0</allure.version>
+    <aspectj.version>1.9.27</aspectj.version>
   </properties>
 
   <dependencies>
@@ -54,6 +58,66 @@
     <artifactId>commons-io</artifactId>
     <version>2.22.0</version>
 </dependency>
+<!-- Converts the framework's POJOs (com.api.models) to and from JSON.
+     Jackson 3 (groupId tools.jackson.core), the same line REST Assured 7 uses.
+     Do not add Jackson 2 jackson-databind: it drags in an old jackson-annotations
+     and breaks Jackson 3 ("Could not initialize class ...JsonMapper$Builder"). -->
+<dependency>
+    <groupId>tools.jackson.core</groupId>
+    <artifactId>jackson-databind</artifactId>
+    <version>3.2.4</version>
+    <scope>test</scope>
+</dependency>
+<!-- Allure reporting: TestNG adapter writes results to target/allure-results -->
+<dependency>
+    <groupId>io.qameta.allure</groupId>
+    <artifactId>allure-testng</artifactId>
+    <version>${allure.version}</version>
+    <scope>test</scope>
+</dependency>
+<!-- Attaches each HTTP request and response to the Allure report -->
+<dependency>
+    <groupId>io.qameta.allure</groupId>
+    <artifactId>allure-rest-assured</artifactId>
+    <version>${allure.version}</version>
+    <scope>test</scope>
+</dependency>
   </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Runs the TestNG suite file on "mvn test", passing -Denv and other -D options through -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+        <configuration>
+          <suiteXmlFiles>
+            <suiteXmlFile>${suite}</suiteXmlFile>
+          </suiteXmlFiles>
+          <!-- AspectJ agent lets Allure record @Step and @Attachment methods -->
+          <argLine>-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
+        </configuration>
+        <dependencies>
+          <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <version>${aspectj.version}</version>
+          </dependency>
+        </dependencies>
+      </plugin>
+      <!-- Builds the HTML report: mvn allure:report  (or mvn allure:serve to open it in a browser) -->
+      <plugin>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-maven</artifactId>
+        <version>${allure.version}</version>
+        <configuration>
+          <resultsDirectory>allure-results</resultsDirectory>
+          <!-- One self-contained index.html that opens straight from disk -->
+          <singleFile>true</singleFile>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 
 </project>

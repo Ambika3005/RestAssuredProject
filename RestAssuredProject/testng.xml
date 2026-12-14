@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Full regression suite: every framework test in the "regression" group.
+     Run in Eclipse: right-click this file > Run As > TestNG Suite.
+     Run with Maven: mvn test   (or mvn test -Denv=staging) -->
+<suite name="API Regression Suite" verbose="1">
+
+  <listeners>
+    <listener class-name="com.api.listeners.TestListener"/>
+    <listener class-name="com.api.listeners.RetryTransformer"/>
+  </listeners>
+
+  <test name="Regression">
+    <groups>
+      <run>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <packages>
+      <package name="com.api.tests"/>
+    </packages>
+  </test>
+
+</suite>
